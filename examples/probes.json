@@ -1,0 +1,10 @@
+[
+  {"query": "find open pull requests waiting for my review", "expected": "search_pull_requests"},
+  {"query": "show me open bugs labelled critical", "expected": "search_issues"},
+  {"query": "remove the old log file for good", "expected": "delete_file"},
+  {"query": "rename notes.txt to notes-old.txt", "expected": "move_file"},
+  {"query": "what's on my calendar tomorrow morning", "expected": "list_events"},
+  {"query": "book a meeting with ali at 3pm and invite him", "expected": "create_event"},
+  {"query": "how is useEffect used in react codebases", "expected": "search_code"},
+  {"query": "translate this paragraph to urdu", "expected": "translate_text"}
+]

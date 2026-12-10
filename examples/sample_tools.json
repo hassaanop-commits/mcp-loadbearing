@@ -1,0 +1,214 @@
+{
+  "tools": [
+    {
+      "name": "search_issues",
+      "description": "Search issues across GitHub repositories using GitHub search syntax. Returns issues only; for pull requests use search_pull_requests instead. Results are paginated, at most 100 per page.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "description": "Search query using GitHub issue search syntax, for example 'is:open label:bug'."},
+          "page": {"type": "number", "description": "Page number for pagination. One-based."},
+          "per_page": {"type": "number", "description": "Number of results per page for pagination."}
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "search_pull_requests",
+      "description": "Search pull requests across GitHub repositories using GitHub search syntax. Returns pull requests only, not issues. Useful for finding reviews waiting on you.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "description": "Search query using GitHub pull request search syntax."},
+          "page": {"type": "number", "description": "Page number for pagination."},
+          "per_page": {"type": "number", "description": "Number of results per page for pagination."}
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "search_code",
+      "description": "Search for code across all GitHub repositories. This tool lets you quickly find code by keyword, symbol or file name so you can understand how an API is used in practice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {"type": "string", "description": "Search query using GitHub code search syntax, e.g. 'useState language:typescript'."},
+          "page": {"type": "number", "description": "Page number for pagination."}
+        },
+        "required": ["q"]
+      }
+    },
+    {
+      "name": "get_issue",
+      "description": "Get the details of a specific issue in a GitHub repository, including its title, body, labels, assignees and state. This is a helpful tool when you already know the issue number.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {"type": "string", "description": "The owner of the repository."},
+          "repo": {"type": "string", "description": "The name of the repository."},
+          "issue_number": {"type": "number", "description": "The number of the issue."}
+        },
+        "required": ["owner", "repo", "issue_number"]
+      }
+    },
+    {
+      "name": "create_issue",
+      "description": "Create a new issue in a GitHub repository. Provide a clear title and an optional body in Markdown. Labels and assignees are optional and can be added later.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {"type": "string", "description": "The owner of the repository."},
+          "repo": {"type": "string", "description": "The name of the repository."},
+          "title": {"type": "string", "description": "The title of the issue."},
+          "body": {"type": "string", "description": "Issue body in GitHub-flavored Markdown."},
+          "labels": {"type": "array", "items": {"type": "string"}, "description": "Labels to apply to the issue."}
+        },
+        "required": ["owner", "repo", "title"]
+      }
+    },
+    {
+      "name": "list_repositories",
+      "description": "List the repositories that the authenticated user owns or has access to. This is a simple and convenient tool that returns names, visibility and default branches for each repository the user can see.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "visibility": {"type": "string", "enum": ["all", "public", "private"], "description": "Filter by visibility."}
+        }
+      }
+    },
+    {
+      "name": "read_file",
+      "description": "Read the complete contents of a file from the local file system. Handles text files in many encodings. The path must be an absolute path inside an allowed directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Absolute path of the file to read."}
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "read_multiple_files",
+      "description": "Read the contents of several files at once from the local file system. More efficient than calling read_file repeatedly when you need to compare or analyse many files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paths": {"type": "array", "items": {"type": "string"}, "description": "Absolute paths of the files to read."}
+        },
+        "required": ["paths"]
+      }
+    },
+    {
+      "name": "write_file",
+      "description": "Create a new file or completely overwrite an existing file with new content. Existing content is replaced and cannot be undone, so prefer edit_file for small changes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Absolute path of the file to write."},
+          "content": {"type": "string", "description": "The full text content to write to the file."}
+        },
+        "required": ["path", "content"]
+      }
+    },
+    {
+      "name": "edit_file",
+      "description": "Make line-based edits to a text file by replacing exact text matches. Returns a git-style diff of the changes made.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Absolute path of the file to edit."},
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "oldText": {"type": "string", "description": "Text to search for; must match exactly, case-sensitive."},
+                "newText": {"type": "string", "description": "Text to replace it with."}
+              },
+              "required": ["oldText", "newText"]
+            }
+          },
+          "dryRun": {"type": "boolean", "description": "Preview changes using git-style diff format without writing."}
+        },
+        "required": ["path", "edits"]
+      }
+    },
+    {
+      "name": "move_file",
+      "description": "Move or rename a file or directory. Fails if the destination already exists.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {"type": "string", "description": "Absolute path of the file to move."},
+          "destination": {"type": "string", "description": "Absolute path of the new location."}
+        },
+        "required": ["source", "destination"]
+      }
+    },
+    {
+      "name": "delete_file",
+      "description": "Permanently delete a file from the local file system. This is destructive and cannot be undone; to rename or relocate a file use move_file instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Absolute path of the file to delete."}
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "list_events",
+      "description": "List calendar events in a time range. Times must be ISO 8601 with a timezone offset, for example 2026-12-10T09:00:00+05:00. Returns at most 250 events.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {"type": "string", "description": "Calendar identifier. Use 'primary' for the user's main calendar."},
+          "time_min": {"type": "string", "description": "Start of the range, ISO 8601."},
+          "time_max": {"type": "string", "description": "End of the range, ISO 8601."}
+        },
+        "required": ["calendar_id", "time_min", "time_max"]
+      }
+    },
+    {
+      "name": "create_event",
+      "description": "Create a calendar event. Sends an email invitation to every attendee immediately. Times must be ISO 8601 with a timezone offset.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "calendar_id": {"type": "string", "description": "Calendar identifier. Use 'primary' for the user's main calendar."},
+          "summary": {"type": "string", "description": "Event title."},
+          "start": {"type": "string", "description": "Start time, ISO 8601."},
+          "end": {"type": "string", "description": "End time, ISO 8601."},
+          "attendees": {"type": "array", "items": {"type": "string"}, "description": "Attendee email addresses."}
+        },
+        "required": ["calendar_id", "summary", "start", "end"]
+      }
+    },
+    {
+      "name": "get_weather",
+      "description": "Get the current weather and a short forecast for a city. This is a great general-purpose tool for any weather-related question the user might have about a location.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {"type": "string", "description": "Name of the city, for example Lahore or Singapore."},
+          "units": {"type": "string", "enum": ["metric", "imperial"], "description": "Unit system for the response."}
+        },
+        "required": ["city"]
+      }
+    },
+    {
+      "name": "translate_text",
+      "description": "Translate a piece of text into another language. Supports more than 100 languages and automatically detects the source language when it is not given.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {"type": "string", "description": "The text you want to translate."},
+          "target_language": {"type": "string", "description": "Target language as an ISO 639-1 code, e.g. 'ur' or 'en'."}
+        },
+        "required": ["text", "target_language"]
+      }
+    }
+  ]
+}
