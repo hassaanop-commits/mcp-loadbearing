@@ -43,7 +43,7 @@ See the full reports in [`examples/report_safe.md`](examples/report_safe.md) and
 ## Install
 
 ```bash
-pip install git+https://github.com/<your-username>/mcp-loadbearing.git
+pip install git+https://github.com/hassaanop-commits/mcp-loadbearing.git
 # or just copy mcp_loadbearing.py, since it has no dependencies
 ```
 

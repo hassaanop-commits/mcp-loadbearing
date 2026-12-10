@@ -7,7 +7,7 @@ name = "mcp-loadbearing"
 version = "0.1.0"
 description = "Find which MCP tool descriptions are load-bearing before you compress them."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "Muhammad Hassaan"}]
 keywords = ["mcp", "model-context-protocol", "llm", "agents", "tokens", "tool-calling"]
